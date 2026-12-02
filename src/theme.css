@@ -7,36 +7,48 @@
 
 
 :root {
-  --accent-rgb: 43, 217, 107;
-  --accent: rgb(var(--accent-rgb));
-  --tint-rgb: 6, 16, 10;
-  --tint: rgb(var(--tint-rgb));
-  --metal: #8b9399;
-  --bone: #ece6df;
-  --bar: 6.5vh;
-  color: var(--bone);
-  font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+    --accent-rgb: 43, 217, 107;
+    --accent: rgb(var(--accent-rgb));
+    --tint-rgb: 6, 16, 10;
+    --tint: rgb(var(--tint-rgb));
+    --metal: #8b9399;
+    --bone: #ece6df;
+    --bar: 6.5vh;
+    color: var(--bone);
+    font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
 }
 
 @media (max-width: 767px) {
-  :root { --bar: 4.5vh; }
+    :root {
+        --bar: 4.5vh;
+    }
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 html,
 body,
 #root {
-  height: 100%;
-  background: #000;
-  overflow: hidden;
-  overscroll-behavior: none;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
 }
 
+body {
+    overflow: hidden;
+}
+
+
+
 button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  cursor: pointer;
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
 }
