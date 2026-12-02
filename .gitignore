@@ -1,0 +1,62 @@
+
+# Dependencies
+node_modules/
+
+# Bun
+bun.lockb
+# Keep bun.lock tracked (modern Bun lockfile)
+
+# Build outputs
+dist/
+build/
+out/
+coverage/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs
+*.log
+logs/
+bun-debug.log*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache and temporary files
+.cache/
+.vite/
+.temp/
+tmp/
+*.tmp
+*.tsbuildinfo
+
+# Testing
+.nyc_output/
+playwright-report/
+test-results/
+
+# IDE and editors
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Deployment
+.vercel/
+.netlify/
+
+# Local files
+*.local
+*.bak
+*.orig

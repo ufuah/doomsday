@@ -1,0 +1,54 @@
+/* Cinema bars, curtain and intro title */
+.bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0;
+    background: #000;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.top {
+    top: 0;
+}
+
+.bottom {
+    bottom: 0;
+}
+
+.curtain {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    z-index: 6;
+}
+
+.intro {
+    position: absolute;
+    inset: 0;
+    z-index: 7;
+    display: grid;
+    place-content: center;
+    gap: 14px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.ln {
+    display: block;
+}
+
+.big {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-size: clamp(44px, 10vw, 120px);
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+}
+
+.small {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent);
+}

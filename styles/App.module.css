@@ -1,0 +1,9 @@
+/* The page background follows the active image through --accent-rgb / --tint-rgb. */
+.app {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 38%, rgba(var(--accent-rgb), 0.16), transparent 62%),
+        linear-gradient(to bottom, var(--tint), #030404);
+}

@@ -1,0 +1,97 @@
+/* 3D carousel: stage, cylinder, panels, faces, floor glow, flash */
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.stage:active { cursor: grabbing; }
+
+@media (max-width: 767px) {
+  .stage { inset: 9dvh 0 33dvh 0; }
+}
+
+.cam,
+.bob,
+.cyl {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.cam { opacity: 0; visibility: hidden; }
+
+.panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow 0.8s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.on {
+  box-shadow: 0 0 70px -12px var(--pa), 0 0 0 1px color-mix(in srgb, var(--pa) 55%, transparent);
+}
+
+.face { position: absolute; inset: 0; overflow: hidden; }
+.face picture,
+.face img { display: block; width: 100%; height: 100%; }
+.face img { object-fit: cover; pointer-events: none; }
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 45%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 30%);
+}
+
+.num {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: 'Bebas Neue', Impact, sans-serif;
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.05em;
+  color: var(--pa);
+}
+
+.tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  right: 14px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: min(90%, 1100px);
+  height: 22%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(var(--accent-rgb), 0.45), transparent 68%);
+  filter: blur(26px);
+  opacity: 0.55;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff, var(--accent) 60%, transparent);
+  mix-blend-mode: screen;
+}

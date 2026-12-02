@@ -1,0 +1,284 @@
+/* HUD: top bar, title, counter, dots, arrows */
+.hud {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    padding: calc(var(--bar) + 18px) clamp(18px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* GSAP still targets [data-hud] */
+.hud [data-hud] {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+}
+
+.clock {
+    color: var(--accent);
+}
+
+
+/* Cinematic Doomsday Countdown */
+.countdown {
+    /* position: absolute; */
+    top: 50%;
+    left: 50%;
+    width: min(90%, 520px);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    color: #fff;
+}
+
+.countdownHeading {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(12px, 2vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 12px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.countdownTimer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(8px, 2vw, 18px);
+}
+
+.timeUnit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+}
+
+.timeValue {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(19px, 4.5vw, 34px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    font-variant-numeric: tabular-nums;
+}
+
+.timeUnit:last-child .timeValue {
+    color: var(--accent);
+    text-shadow: 0 0 12px rgba(54, 182, 79, 0.45);
+}
+
+.timeLabel {
+    margin-top: 9px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+}
+
+.title {
+    visibility: hidden;
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    text-transform: uppercase;
+}
+
+.word {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    padding-bottom: 0.06em;
+    margin-right: 0.22em;
+    font-size: clamp(44px, 8.4vw, 128px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+}
+
+.ch {
+    display: inline-block;
+}
+
+.sub {
+    display: block;
+    max-width: 36ch;
+    margin-top: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-transform: none;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(236, 230, 223, 0.72);
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+    pointer-events: auto;
+}
+
+.count {
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    opacity: 0.7;
+}
+
+.count b {
+    font-family: 'Bebas Neue', Impact, sans-serif;
+    font-weight: 400;
+    font-size: 44px;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    opacity: 1;
+}
+
+.dots {
+    display: flex;
+    gap: 8px;
+    border-radius: 50%;
+}
+
+.dots button {
+    width: 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+}
+
+.dots button::after {
+    content: '';
+    width: 18px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.28);
+    transition: background 0.4s, width 0.4s;
+}
+
+.dots button.dotOn::after {
+    background: var(--accent);
+    width: 22px;
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.arrows {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    width: 52px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 18px;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s, color 0.3s;
+    backdrop-filter: blur(6px);
+    border-radius: 50%;
+}
+
+.btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hint {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.45;
+}
+
+
+@media (max-width: 767px) {
+    .bottom {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .word {
+        font-size: clamp(38px, 12vw, 62px);
+    }
+
+    .sub {
+        font-size: 12px;
+        margin-top: 8px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .count b {
+        font-size: 32px;
+    }
+
+    .dots,
+    .hint {
+        display: none;
+    }
+
+    .btn {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+
+
+@media (max-width: 480px) {
+    .countdown {
+        width: 94%;
+    }
+
+    .countdownTimer {
+        gap: 7px;
+    }
+
+    .timeValue {
+        font-size: clamp(15px, 4.3vw, 21px);
+        letter-spacing: 0.04em;
+    }
+
+    .timeLabel {
+        font-size: 6px;
+        letter-spacing: 0.06em;
+    }
+
+    .countdownHeading {
+        font-size: 11px;
+    }
+
+    .sitetitle {
+        display: none;
+
+    }
+    
+}
